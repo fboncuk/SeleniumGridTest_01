@@ -12,13 +12,13 @@ import java.net.URL;
 
 public class GridGoogleTest {
 
+//    @Parameters("browser")
+//    @Test
+//    public void testGoogleGrid(@Optional("chrome") String browser) throws Exception {
+
     @Parameters("browser")
     @Test
-    public void testGoogleGrid(@Optional("chrome") String browser) throws Exception {
-
-    //@Parameters("browser")
-    //@Test
-    //public void testGoogleGrid(String browser) throws Exception {
+    public void testGoogleGrid(String browser) throws Exception {
 
         WebDriver driver;
         URL hubUrl = new URL("http://192.168.2.3:4444");
