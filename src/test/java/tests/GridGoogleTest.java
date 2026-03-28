@@ -38,7 +38,7 @@ public class GridGoogleTest {
         driver.get("https://www.google.com");
         System.out.println(browser + " GridGoogleTest - Başlık: " + driver.getTitle());
 
-        Thread.sleep(15000);
+        Thread.sleep(10000);
         driver.quit();
     }
 }
