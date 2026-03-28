@@ -33,7 +33,7 @@ public class ParallelGridTest {
         driver.get("https://www.google.com");
         System.out.println(browser + " Class: ParallelGridTest - Başlık: " + driver.getTitle());
 
-        Thread.sleep(15000);
+        Thread.sleep(10000);
         driver.quit();
     }
 }
