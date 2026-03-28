@@ -1,7 +1,8 @@
 package tests;
 
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.remote.DesiredCapabilities;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
@@ -12,18 +13,27 @@ public class ParallelGridTest {
 
     @Parameters("browser")
     @Test
-    public void testGoogle(String browser) throws Exception {
+    public void testGoogleParallel(String browser) throws Exception {
+
+        WebDriver driver = null;
         URL hubUrl = new URL("http://192.168.2.3:4444"); // Grid hub IP
 
-        DesiredCapabilities capabilities = new DesiredCapabilities();
-        capabilities.setBrowserName(browser); // "chrome" veya "firefox"
+        if (browser.equalsIgnoreCase("chrome")) {
+            ChromeOptions options = new ChromeOptions();
+            driver = new RemoteWebDriver(hubUrl, options);
 
-        WebDriver driver = new RemoteWebDriver(hubUrl, capabilities);
+        } else if (browser.equalsIgnoreCase("firefox")) {
+            FirefoxOptions options = new FirefoxOptions();
+            driver = new RemoteWebDriver(hubUrl, options);
+
+        } else {
+            throw new RuntimeException("Browser tanınmadı: " + browser);
+        }
 
         driver.get("https://www.google.com");
         System.out.println(browser + " Class: ParallelGridTest - Başlık: " + driver.getTitle());
 
-        Thread.sleep(10000);
+        Thread.sleep(15000);
         driver.quit();
     }
 }
